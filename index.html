@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#190e26"><title>Special Delivery, Again! · Swa🔥</title><link rel="icon" href="data:,">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#190e26"><meta property="og:type" content="website"><meta property="og:url" content="https://special-delivery-for-swathi.github.io/"><meta property="og:title" content="Special Delivery, Again! · Swa🔥"><meta property="og:description" content="A birthday letter for Swathi, sealed with love by Arun."><meta property="og:image" content="https://special-delivery-for-swathi.github.io/delivery.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A pink envelope with a golden heart seal for Swathi"><meta name="twitter:card" content="summary_large_image"><title>Special Delivery, Again! · Swa🔥</title><link rel="icon" href="data:,">
 <style>
 /*Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
 
@@ -704,7 +704,7 @@ const tune=[
  [[0,72]]
 ];
 let ac,bus,keys,bell,strings,live=false,timer,bar=0,when=0;
-const beat=60/89;
+const beat=60/112;
 function setup(){
  ac=new (window.AudioContext||window.webkitAudioContext)();
  const wave=a=>ac.createPeriodicWave(new Float32Array(a.length),Float32Array.from(a));
@@ -747,13 +747,20 @@ function schedule(){
    const change=i%2===0&&i&&harm[i/2]!==harm[i/2-1];
    if(!full&&i===5)continue;
    const onset=t+i*pulse/2;
-   play(c[change?0:k],onset,i===0||change?.103:.042,i===0?2.65:1.38);
-   if(i===2||i===4)play(c[2],onset+.016,.032,1.4);
+   play(c[change?0:k],onset,i===0||change?.103:.042,i===0?1.15:.58);
+   if(i===2||i===4)c.slice(1,4).forEach((n,k)=>play(n,onset+.012*k,.034,.34));
+   if(i%2 && j!==7)play(c[4]+12,onset,.014,.31,bell);
+   if(i===0||i===4){
+    const drum=ac.createOscillator(),g=ac.createGain();
+    drum.frequency.setValueAtTime(152,onset);drum.frequency.exponentialRampToValueAtTime(65,onset+.09);
+    g.gain.setValueAtTime(.07,onset);g.gain.exponentialRampToValueAtTime(.0001,onset+.16);
+    drum.connect(g);g.connect(bus);drum.start(onset);drum.stop(onset+.17);
+   }
   }
   if(j<8)tune[j].forEach(([offset,n],idx)=>{
    const at=t+offset*pulse,quick=offset===2.75;
    play(n,at,quick?.108:.151,quick?.64:j===7?3.1:1.7);
-   play(n+12,at+.01,full?.031:.017,1.1,bell,2);
+   play(n+12,at+.01,full?.039:.027,1.1,bell,2);
   });
   else{
    [64,67,72,74].forEach((n,i)=>play(n,t+i*pulse/2,.049,1.6,bell));
